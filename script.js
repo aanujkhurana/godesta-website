@@ -1,51 +1,55 @@
-const modules = {
-  control: {
-    kicker: "Fleet control",
-    metric: "98.6% location confidence",
-    title: "A live operating picture of every vehicle.",
-    copy: "Monitor GPS location, driver status, asset availability, job progress, and route exceptions from one transport control surface."
+const flowStates = {
+  request: {
+    label: "Transport request",
+    metric: "12 min to allocation",
+    title: "A customer request enters the network.",
+    copy: "Job details, required equipment, delivery windows, customer rules, and compliance context are captured before the work reaches dispatch.",
+    manifest: "SYD - BNE / 14 pallets / ambient"
   },
-  workflow: {
-    kicker: "Job workflows",
-    metric: "4.2 hrs admin saved per dispatcher",
-    title: "From allocation to proof without the manual chase.",
-    copy: "Give teams and drivers structured workflows for dispatch, job updates, proof of delivery, documents, and exception handling."
+  dispatch: {
+    label: "Dispatch control",
+    metric: "42 assets available",
+    title: "The right vehicle, driver, and subcontractor are matched.",
+    copy: "Availability, location, driver status, operating constraints, and route pressure inform the allocation before freight starts moving.",
+    manifest: "Prime mover 18 / Driver cleared / Dock 6"
   },
-  finance: {
-    kicker: "Commercial layer",
-    metric: "Revenue leakage visible earlier",
-    title: "Connect completed work to billing and pay runs.",
-    copy: "Turn operational data into cleaner invoices, subcontractor payments, job profitability reporting, and management insight."
+  proof: {
+    label: "Proof capture",
+    metric: "96% POD same day",
+    title: "The delivery record is created as work happens.",
+    copy: "Driver updates, GPS events, photos, signatures, timestamps, and compliance checks attach to the job without a back-office chase.",
+    manifest: "POD received / timestamped / customer visible"
   },
-  visibility: {
-    kicker: "Client visibility",
-    metric: "Fewer status calls",
-    title: "Give customers a real-time view of their freight.",
-    copy: "Create client dashboards, delivery alerts, integration pathways, and service reporting from the same operational source of truth."
+  settle: {
+    label: "Commercial close",
+    metric: "97% invoice ready",
+    title: "Completed freight becomes financial truth.",
+    copy: "The same operational record feeds invoices, subcontractor payments, customer performance, and margin reporting.",
+    manifest: "Invoice queued / carrier payable matched"
   }
 };
 
-const buttons = document.querySelectorAll(".module-button");
-const kicker = document.querySelector("#panel-kicker");
-const metric = document.querySelector("#panel-metric");
-const title = document.querySelector("#panel-title");
-const copy = document.querySelector("#panel-copy");
+const flowButtons = document.querySelectorAll(".flow-step");
+const flowLabel = document.querySelector("#flow-label");
+const flowMetric = document.querySelector("#flow-metric");
+const flowTitle = document.querySelector("#flow-title");
+const flowCopy = document.querySelector("#flow-copy");
+const flowManifest = document.querySelector("#flow-manifest");
 
-buttons.forEach((button) => {
+flowButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const module = modules[button.dataset.module];
+    const state = flowStates[button.dataset.flow];
 
-    buttons.forEach((item) => {
+    flowButtons.forEach((item) => {
       item.classList.remove("is-active");
-      item.setAttribute("aria-selected", "false");
     });
 
     button.classList.add("is-active");
-    button.setAttribute("aria-selected", "true");
-    kicker.textContent = module.kicker;
-    metric.textContent = module.metric;
-    title.textContent = module.title;
-    copy.textContent = module.copy;
+    flowLabel.textContent = state.label;
+    flowMetric.textContent = state.metric;
+    flowTitle.textContent = state.title;
+    flowCopy.textContent = state.copy;
+    flowManifest.textContent = state.manifest;
   });
 });
 
@@ -53,6 +57,6 @@ const header = document.querySelector("[data-elevate]");
 
 window.addEventListener("scroll", () => {
   header.style.background = window.scrollY > 24
-    ? "rgba(21, 25, 29, 0.88)"
-    : "rgba(21, 25, 29, 0.72)";
+    ? "rgba(20, 24, 28, 0.94)"
+    : "rgba(20, 24, 28, 0.82)";
 });
